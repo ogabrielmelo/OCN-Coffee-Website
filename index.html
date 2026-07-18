@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>OCN Coffee — O melhor café do Brasil</title>
+
+  <link
+    rel="icon"
+    href="Assets/favicon-ocn.png"
+    type="image/png"
+  />
+
+  <link
+    rel="icon"
+    href="Assets/favicon-ocn.svg"
+    type="image/svg+xml"
+  />
+
+  <meta
+    name="description"
+    content="OCN Coffee nasceu em Goiânia com uma missão simples: provar que o Brasil faz o melhor café do mundo. Gourmet, Intenso e parceria White Label."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+/* ============================================================
+   OCN COFFEE — DESIGN SYSTEM
+   ============================================================ */
+:root{
+  /* Paleta principal (dark) */
+  --ocn-black:#1A1817;
+  --ocn-charcoal:#252220;
+  --ocn-orange:#E0683C;
+  --ocn-orange-dark:#C9572E;
+  /* Paleta secundária (light) */
+  --ocn-cream:#EDE6D8;
+  --ocn-sand:#E2D9C7;
+  --ocn-beige-text:#C9BEA8;
+  /* Suporte / neutros */
+  --ocn-white:#F5F1E8;
+  --ocn-border:#3A3633;
+  --ocn-border-light:#D1C7B5;
+  --ocn-muted:#8A8175;
+  /* Tipografia */
+  --font-display:'Space Grotesk', system-ui, sans-serif;
+  --font-mono:'Space Mono', ui-monospace, monospace;
+  /* Espaçamento (grid base 8px) */
+  --section-pad:clamp(72px, 11vw, 160px);
+  --gutter:clamp(20px, 5vw, 80px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-display);
+  background:var(--ocn-black);
+  color:var(--ocn-beige-text);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  line-height:1.55;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ocn-orange);color:var(--ocn-black)}
+
+/* ---------- Typographic helpers ---------- */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:13px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ocn-orange);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--ocn-orange);display:inline-block;flex:none}
+.num{font-family:var(--font-mono);font-size:14px;color:var(--ocn-muted);letter-spacing:.05em}
+
+h1,h2,h3{font-weight:500;color:var(--ocn-white);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,48px);letter-spacing:-.01em;line-height:1.08}
+h3{font-size:clamp(22px,2.5vw,28px);letter-spacing:0}
+
+.container{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--font-mono);
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+  padding:16px 32px;border:1px solid transparent;border-radius:0;
+  cursor:pointer;transition:all .3s var(--ease);white-space:nowrap;
+}
+.btn--primary{background:var(--ocn-orange);color:var(--ocn-black)}
+.btn--primary:hover{background:var(--ocn-orange-dark);transform:translateY(-2px)}
+.btn--ghost{background:transparent;border-color:var(--ocn-border);color:var(--ocn-cream)}
+.btn--ghost:hover{border-color:var(--ocn-orange);color:var(--ocn-orange)}
+.btn--ghost-light{background:transparent;border-color:var(--ocn-border-light);color:var(--ocn-black)}
+.btn--ghost-light:hover{border-color:var(--ocn-orange);color:var(--ocn-orange)}
+.btn .arrow{transition:transform .3s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ============================================================
+   PRELOADER
+   ============================================================ */
+.preloader{
+  position:fixed;inset:0;z-index:1000;
+  background:var(--ocn-black);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s var(--ease),visibility .6s var(--ease);
+}
+.preloader.done{opacity:0;visibility:hidden}
+.preloader__inner{display:flex;flex-direction:column;align-items:center;gap:22px}
+/* xícara de café que se enche (tamanho pequeno/médio) */
+.cup{position:relative;width:74px;height:64px;transform:scale(.8);transform-origin:center}
+.cup__body{
+  position:absolute;left:0;top:0;width:64px;height:58px;
+  background:var(--ocn-charcoal);
+  border:2px solid var(--ocn-cream);
+  border-radius:6px 6px 22px 22px;
+  overflow:hidden;
+}
+.cup__fill{
+  position:absolute;left:0;right:0;bottom:0;height:0%;
+  background:linear-gradient(180deg,#7a4a30 0%,#4a2c1c 60%,#2e1b11 100%);
+  transition:height .12s linear;
+}
+.cup__fill::after{ /* brilho da superfície do café */
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:rgba(224,104,60,.55);
+}
+.cup__steamline{position:absolute;inset:0}
+.cup__handle{
+  position:absolute;right:-1px;top:14px;width:20px;height:24px;
+  border:2px solid var(--ocn-cream);border-left:0;
+  border-radius:0 14px 14px 0;
+}
+.cup__saucer{
+  position:absolute;left:-5px;bottom:-2px;width:74px;height:5px;
+  background:var(--ocn-cream);border-radius:3px;
+}
+/* vapor subindo */
+.cup::before,.cup::after{
+  content:"";position:absolute;top:-16px;width:3px;height:14px;
+  background:linear-gradient(transparent,rgba(245,241,232,.5));
+  border-radius:3px;opacity:0;
+  animation:steam 2.6s ease-in-out infinite;
+}
+.cup::before{left:22px;animation-delay:.2s}
+.cup::after{left:38px;animation-delay:1.1s}
+@keyframes steam{
+  0%{opacity:0;transform:translateY(6px) scaleY(.6)}
+  40%{opacity:.9}
+  100%{opacity:0;transform:translateY(-12px) scaleY(1.1)}
+}
+.preloader__count{
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;
+  color:var(--ocn-cream);display:flex;align-items:baseline;
+}
+.preloader__count i{font-style:normal;color:var(--ocn-orange);margin-left:2px}
+@media (prefers-reduced-motion:reduce){.cup::before,.cup::after{animation:none}}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px var(--gutter);
+  transition:background .4s var(--ease),padding .4s var(--ease),border-color .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(26,24,23,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  padding:14px var(--gutter);
+  border-bottom:1px solid var(--ocn-border);
+}
+.nav__logo{display:flex;align-items:center}
+.nav__logo img{width:auto;height:34px;display:block}
+.nav__links{display:flex;gap:34px;list-style:none}
+.nav__links a{
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ocn-cream);opacity:.78;transition:opacity .25s,color .25s;position:relative;
+}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--ocn-orange);transition:width .3s var(--ease)}
+.nav__links a:hover{opacity:1;color:var(--ocn-white)}
+.nav__links a:hover::after{width:100%}
+.nav__cta{display:flex;align-items:center;gap:16px}
+.nav__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.nav__burger span{width:24px;height:2px;background:var(--ocn-cream);transition:.3s var(--ease)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero__overlay{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(120% 90% at 50% 30%, rgba(26,24,23,.25) 0%, rgba(26,24,23,.55) 60%, rgba(26,24,23,.85) 100%),
+    linear-gradient(180deg, rgba(26,24,23,.55) 0%, rgba(26,24,23,.15) 35%, rgba(26,24,23,.9) 100%);
+}
+.hero__content{position:relative;z-index:2;text-align:center;padding:0 var(--gutter)}
+.hero__brand{
+  width:380px;max-width:80vw;height:auto;margin:0 auto;
+  filter:drop-shadow(0 4px 60px rgba(0,0,0,.5));
+}
+.hero__cta{margin-top:52px;display:inline-flex;flex-direction:column;align-items:center;gap:8px}
+.hero__cta a{
+  font-family:var(--font-mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ocn-white);display:inline-flex;align-items:center;gap:12px;
+  padding:14px 30px;border:1px solid rgba(245,241,232,.45);transition:all .3s var(--ease);
+}
+.hero__cta a:hover{border-color:var(--ocn-orange);background:rgba(224,104,60,.12);color:var(--ocn-orange)}
+.hero__scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ocn-cream);opacity:.6;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero__scroll .line{width:1px;height:46px;background:linear-gradient(var(--ocn-cream),transparent);position:relative;overflow:hidden}
+.hero__scroll .line::after{content:"";position:absolute;top:0;left:0;width:100%;height:40%;background:var(--ocn-orange);animation:scrollDot 2s var(--ease) infinite}
+@keyframes scrollDot{0%{transform:translateY(-100%)}100%{transform:translateY(250%)}}
+
+/* ============================================================
+   SECTION SCAFFOLD + DIVIDERS
+   ============================================================ */
+section{position:relative}
+.sec{padding:var(--section-pad) 0}
+.sec--light{background:var(--ocn-cream);color:#4a4337}
+.sec--light h2,.sec--light h3{color:var(--ocn-black)}
+.sec--sand{background:var(--ocn-sand);color:#4a4337}
+.sec--sand h2,.sec--sand h3{color:var(--ocn-black)}
+.divider{
+  display:flex;align-items:center;gap:18px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ocn-muted);
+}
+.divider::before,.divider::after{content:"";height:1px;background:var(--ocn-border);flex:1}
+.sec--light .divider::before,.sec--light .divider::after,.sec--sand .divider::before,.sec--sand .divider::after{background:var(--ocn-border-light)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head .lead{max-width:520px}
+.sec-head p{margin-top:18px;font-size:clamp(16px,1.6vw,18px)}
+
+/* corner-bracket frame */
+.framed{position:relative}
+.framed::before,.framed::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--ocn-orange);pointer-events:none}
+.framed::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.framed::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+/* diagonal hatch texture */
+.hatch{
+  background-image:repeating-linear-gradient(45deg,rgba(224,104,60,.06) 0 1px,transparent 1px 9px);
+}
+
+/* ============================================================
+   03 · PRODUTOS
+   ============================================================ */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pcard{
+  position:relative;border:1px solid var(--ocn-border);background:var(--ocn-charcoal);
+  display:flex;flex-direction:column;overflow:hidden;transition:border-color .4s var(--ease),transform .4s var(--ease);
+}
+.pcard:hover{border-color:var(--ocn-orange);transform:translateY(-6px)}
+.pcard__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0f0e0d}
+.pcard__media img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pcard:hover .pcard__media img{transform:scale(1.06)}
+.pcard__tag{position:absolute;top:16px;right:16px;background:var(--ocn-orange);color:var(--ocn-black);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;z-index:2}
+.pcard__num{position:absolute;top:16px;left:16px;font-family:var(--font-mono);font-size:13px;color:var(--ocn-white);z-index:2;mix-blend-mode:difference}
+.pcard__body{padding:32px;display:flex;flex-direction:column;gap:18px;flex:1}
+.pcard__title{display:flex;align-items:baseline;gap:12px}
+.pcard__title h3{font-size:28px}
+.pcard__title .region{font-family:var(--font-mono);font-size:12px;color:var(--ocn-muted);text-transform:uppercase;letter-spacing:.05em}
+.pcard__profile{font-size:17px;color:var(--ocn-beige-text)}
+.pcard__specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.pcard__specs span{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ocn-cream);border:1px solid var(--ocn-border);padding:6px 11px}
+.pcard__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:22px;border-top:1px solid var(--ocn-border)}
+.pcard__price{font-size:30px;color:var(--ocn-white);font-weight:600;letter-spacing:-.02em}
+.pcard__price small{font-family:var(--font-mono);font-size:12px;color:var(--ocn-muted);font-weight:400;display:block;letter-spacing:.05em}
+
+/* ============================================================
+   04 · ORIGEM
+   ============================================================ */
+.origin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--ocn-border-light)}
+.origin{padding:40px 34px;border-right:1px solid var(--ocn-border-light);position:relative;transition:background .4s var(--ease)}
+.origin:last-child{border-right:0}
+.origin:hover{background:rgba(224,104,60,.06)}
+.origin .num{color:var(--ocn-orange)}
+.origin h3{margin:22px 0 12px;font-size:24px}
+.origin p{font-size:15px;color:#6a6253}
+.origin .state{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ocn-muted)}
+.anchor-quote{margin-top:56px;text-align:center;font-size:clamp(22px,3.2vw,38px);font-weight:500;color:var(--ocn-black);letter-spacing:-.02em;line-height:1.2}
+.anchor-quote b{color:var(--ocn-orange);font-weight:500}
+
+/* ============================================================
+   05 · MANIFESTO
+   ============================================================ */
+.manifesto{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+.manifesto__text p.big{font-size:clamp(24px,3.4vw,38px);font-weight:500;color:var(--ocn-white);letter-spacing:-.02em;line-height:1.22}
+.manifesto__text p.big b{color:var(--ocn-orange);font-weight:500}
+.values{display:flex;gap:14px;margin-top:42px;flex-wrap:wrap}
+.values span{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ocn-cream);border:1px solid var(--ocn-border);padding:9px 16px}
+.manifesto__media{position:relative;aspect-ratio:3/4;overflow:hidden}
+.manifesto__media img{width:100%;height:100%;object-fit:cover}
+.manifesto__media .cap{position:absolute;bottom:16px;left:16px;right:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ocn-white);background:rgba(26,24,23,.6);backdrop-filter:blur(6px);padding:10px 14px}
+
+/* ============================================================
+   06 · WHITE LABEL
+   ============================================================ */
+.wl-head{max-width:680px}
+.wl-head h2{margin-top:18px}
+.wl-head p{margin-top:18px;font-size:clamp(16px,1.6vw,18px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.step{border:1px solid var(--ocn-border);background:var(--ocn-charcoal);padding:34px 30px;position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+.step:hover{transform:translateY(-6px);border-color:var(--ocn-orange)}
+.step .num{font-size:15px;color:var(--ocn-orange)}
+.step h3{font-size:21px;margin:26px 0 10px;color:var(--ocn-white)}
+.step p{font-size:15px;color:var(--ocn-beige-text)}
+.step .ghost-num{position:absolute;bottom:-24px;right:6px;font-family:var(--font-mono);font-size:120px;color:rgba(245,241,232,.04);font-weight:700;line-height:1;pointer-events:none}
+.wl-cta{margin-top:54px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+
+/* ============================================================
+   07 · DEPOIMENTOS
+   ============================================================ */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{border:1px solid var(--ocn-border-light);background:var(--ocn-sand);padding:32px;display:flex;flex-direction:column;gap:20px;transition:transform .4s var(--ease)}
+.tcard:hover{transform:translateY(-6px)}
+.tcard .stars{color:var(--ocn-orange);letter-spacing:3px;font-size:15px}
+.tcard blockquote{font-size:17px;color:#4a4337;line-height:1.5;flex:1}
+.tcard .who{display:flex;align-items:center;gap:13px;padding-top:18px;border-top:1px solid var(--ocn-border-light)}
+.tcard .avatar{width:42px;height:42px;border-radius:999px;background:var(--ocn-orange);color:var(--ocn-black);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
+.tcard .who b{display:block;color:var(--ocn-black);font-weight:600;font-size:15px}
+.tcard .who span{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ocn-muted)}
+
+/* ============================================================
+   08 · FAQ
+   ============================================================ */
+.faq{max-width:880px;margin:0 auto;border-top:1px solid var(--ocn-border)}
+.faq__item{border-bottom:1px solid var(--ocn-border)}
+.faq__q{width:100%;background:none;border:0;cursor:pointer;text-align:left;display:flex;align-items:center;gap:24px;padding:28px 8px;color:var(--ocn-white);font-family:var(--font-display);font-size:clamp(17px,2vw,21px);font-weight:500;letter-spacing:-.01em;transition:color .3s}
+.faq__q:hover{color:var(--ocn-orange)}
+.faq__q .qn{font-family:var(--font-mono);font-size:13px;color:var(--ocn-orange);flex:none}
+.faq__q .ico{margin-left:auto;flex:none;width:18px;height:18px;position:relative;transition:transform .4s var(--ease)}
+.faq__q .ico::before,.faq__q .ico::after{content:"";position:absolute;background:var(--ocn-orange);transition:.3s var(--ease)}
+.faq__q .ico::before{top:50%;left:0;width:100%;height:2px;transform:translateY(-50%)}
+.faq__q .ico::after{left:50%;top:0;height:100%;width:2px;transform:translateX(-50%)}
+.faq__item.open .ico::after{transform:translateX(-50%) scaleY(0)}
+.faq__a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.faq__a-inner{padding:0 8px 30px 56px;color:var(--ocn-beige-text);font-size:16px;max-width:680px}
+
+/* ============================================================
+   09 · CTA FINAL (bloco laranja)
+   ============================================================ */
+.final{background:var(--ocn-orange);color:var(--ocn-black);text-align:center;overflow:hidden;position:relative}
+.final .hatch-over{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(26,24,23,.05) 0 1px,transparent 1px 11px);pointer-events:none}
+.final h2{color:var(--ocn-black);font-size:clamp(34px,5.5vw,60px);max-width:880px;margin:0 auto}
+.final p{margin:24px auto 0;max-width:560px;color:rgba(26,24,23,.78);font-size:clamp(16px,1.8vw,19px)}
+.final__cta{margin-top:46px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.final .btn--dark{background:var(--ocn-black);color:var(--ocn-cream)}
+.final .btn--dark:hover{background:#000;transform:translateY(-2px)}
+.final .btn--outline-dark{background:transparent;border-color:rgba(26,24,23,.4);color:var(--ocn-black)}
+.final .btn--outline-dark:hover{border-color:var(--ocn-black);background:rgba(26,24,23,.08)}
+
+/* ============================================================
+   10 · FOOTER
+   ============================================================ */
+.footer{background:var(--ocn-black);padding:80px 0 36px;border-top:1px solid var(--ocn-border)}
+.footer__top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:56px;border-bottom:1px solid var(--ocn-border)}
+.footer__brand .logo{width:200px;max-width:100%;height:auto;display:block}
+.footer__brand p{margin-top:24px;max-width:300px;font-size:15px}
+.footer__col h4{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ocn-muted);margin-bottom:20px;font-weight:400}
+.footer__col ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+.footer__col a{font-size:15px;color:var(--ocn-cream);opacity:.8;transition:.25s}
+.footer__col a:hover{opacity:1;color:var(--ocn-orange)}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:32px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--ocn-muted)}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+[data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+[data-reveal][data-delay="1"]{transition-delay:.08s}
+[data-reveal][data-delay="2"]{transition-delay:.16s}
+[data-reveal][data-delay="3"]{transition-delay:.24s}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .manifesto{grid-template-columns:1fr;gap:40px}
+  .manifesto__media{aspect-ratio:16/10;max-height:480px}
+}
+@media (max-width:768px){
+  .nav__links{
+    position:fixed;inset:0 0 0 auto;width:78%;max-width:340px;height:100vh;
+    flex-direction:column;justify-content:center;gap:28px;padding:0 32px;
+    background:rgba(20,18,17,.97);backdrop-filter:blur(20px);
+    transform:translateX(100%);transition:transform .45s var(--ease);
+  }
+  .nav__links.open{transform:none}
+  .nav__links a{font-size:18px}
+  .nav__cta .btn--ghost{display:none}
+  .nav__burger{display:flex;z-index:101}
+  .nav.menu-open .nav__burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.menu-open .nav__burger span:nth-child(2){opacity:0}
+  .nav.menu-open .nav__burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .products{grid-template-columns:1fr}
+  .origin-grid{grid-template-columns:1fr}
+  .origin{border-right:0;border-bottom:1px solid var(--ocn-border-light)}
+  .origin:last-child{border-bottom:0}
+  .steps{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  .footer__top{grid-template-columns:1fr;gap:36px}
+  .sec-head{margin-bottom:40px}
+  .hero__brand{width:300px}
+  .nav__logo img{height:30px}
+  .footer__brand .logo{width:180px}
+}
+@media (max-width:480px){
+  .pcard__body{padding:24px}
+  .hero__brand{width:240px}
+  .nav__logo img{height:27px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== PRELOADER ===================== -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <div class="cup" aria-hidden="true">
+      <div class="cup__body">
+        <div class="cup__fill" id="cupFill">
+          <span class="cup__steamline"></span>
+        </div>
+      </div>
+      <span class="cup__handle"></span>
+      <span class="cup__saucer"></span>
+    </div>
+    <div class="preloader__count"><span id="loaderNum">0</span><i>%</i></div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__logo"><img src="Assets/favicon-ocn.svg" alt="OCN Coffee Co." /></a>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="#produtos">Nossos Cafés</a></li>
+    <li><a href="#origem">Origem</a></li>
+    <li><a href="#whitelabel">Minha Marca</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+  <div class="nav__cta">
+    <a href="https://wa.me/5562999271214?text=Olá%21%20Vim%20pelo%20site%20da%20OCN%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Comprar</a>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <video class="hero__video" autoplay muted loop playsinline poster="Assets/hero-poster-ocn.jpeg">
+    <source src="Assets/Video Hero OCN Coffee.mp4" type="video/mp4" />
+  </video>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <img class="hero__brand" src="Assets/Logo OCN White.svg" alt="OCN Coffee" />
+    <div class="hero__cta">
+      <a href="#produtos">Conheça nossos cafés <span class="arrow">↓</span></a>
+    </div>
+  </div>
+  <div class="hero__scroll"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<!-- ===================== 03 · PRODUTOS ===================== -->
+<section class="sec" id="produtos">
+  <div class="container">
+    <div class="divider" data-reveal><span>Nossos Cafés</span>
+    </div>
+    <div class="sec-head" style="margin-top:32px">
+      <div class="lead">
+        <span class="eyebrow" data-reveal>Edição limitada · Safra 2026</span>
+        <h2 data-reveal data-delay="1" style="margin-top:18px">Mesmo grão.<br>Dois rituais.</h2>
+      </div>
+      <p data-reveal data-delay="2" style="max-width:420px">100% arábica brasileiro, torrado em pequenos lotes. Escolha o seu perfil, do suave ao encorpado e marcante.</p>
+    </div>
+
+    <div class="products">
+      <!-- Gourmet -->
+      <article class="pcard framed" data-reveal>
+        <div class="pcard__media">
+          <span class="pcard__num">01</span>
+          <img src="Assets/Gourmet_Frente.png" alt="OCN Gourmet — café torrado e moído" loading="lazy" />
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__title">
+            <h3>OCN Gourmet</h3>
+            <span class="region">Sul de Minas</span>
+          </div>
+          <p class="pcard__profile">Equilíbrio, elegância e identidade brasileira. Notas de caramelo, chocolate e castanhas.</p>
+          <div class="pcard__specs">
+            <span>Suave</span><span>Cremoso</span><span>Torra Média</span><span>Moído / Grãos</span>
+          </div>
+          <div class="pcard__foot">
+            <div class="pcard__price">R$ 49<small>250g · Frete nacional</small></div>
+            <a href="https://wa.me/5562999271214?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20comprar%20o%20OCN%20Gourmet."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+            >
+            Comprar
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Intenso -->
+      <article class="pcard framed" data-reveal data-delay="1">
+        <div class="pcard__media">
+          <span class="pcard__tag">Mais vendido</span>
+          <span class="pcard__num">02</span>
+          <img src="Assets/Intenso_Frente.png" alt="OCN Intenso — café encorpado e marcante" loading="lazy" />
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__title">
+            <h3>OCN Intenso</h3>
+            <span class="region">Sul de Minas</span>
+          </div>
+          <p class="pcard__profile">Encorpado, marcante e de longo retrogosto. Melaço e chocolate amargo na xícara.</p>
+          <div class="pcard__specs">
+            <span>Encorpado</span><span>Intenso</span><span>Torra Escura</span><span>Moído / Grãos</span>
+          </div>
+          <div class="pcard__foot">
+            <div class="pcard__price">R$ 49<small>500g · Frete nacional</small></div>
+            <a href="https://wa.me/5562999271214?text=Olá%21%20Vim%20pelo%20site%20e%20quero%20comprar%20o%20OCN%20Intenso."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+            >
+            Comprar
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · ORIGEM ===================== -->
+<section class="sec sec--light" id="origem">
+  <div class="container">
+    <div class="divider" data-reveal><span>Origem</span></div>
+    <div class="sec-head" style="margin-top:32px">
+      <div class="lead">
+        <span class="eyebrow" data-reveal>Terroir brasileiro</span>
+        <h2 data-reveal data-delay="1" style="margin-top:18px">Os grãos do Brasil</h2>
+      </div>
+      <p data-reveal data-delay="2" style="max-width:440px;color:#6a6253">Cada xícara carrega um pedaço do país. Selecionamos grãos de duas regiões que definem o sabor do café brasileiro.</p>
+    </div>
+
+    <div class="origin-grid" data-reveal data-delay="1">
+      <div class="origin hatch">
+        <span class="num">01</span>
+        <h3>Minas Gerais</h3>
+        <p class="state">Sul de Minas</p>
+        <p style="margin-top:12px">Acidez suave, doçura e corpo. O coração do café arábica nacional.</p>
+      </div>
+      <div class="origin hatch">
+        <span class="num">02</span>
+        <h3>Espírito Santo</h3>
+        <p class="state">Montanhas Capixabas</p>
+        <p style="margin-top:12px">Complexidade aromática, terroir único. A força que dá corpo aos nossos blends.</p>
+      </div>
+    </div>
+
+    <p class="anchor-quote" data-reveal>Goiânia cuida. <b>O Brasil produz.</b> Você saboreia.</p>
+  </div>
+</section>
+
+<!-- ===================== 05 · MANIFESTO ===================== -->
+<section class="sec" id="sobre">
+  <div class="container">
+    <div class="divider" data-reveal><span>Sobre</span></div>
+    <div class="manifesto" style="margin-top:56px">
+      <div class="manifesto__text">
+        <span class="eyebrow" data-reveal>Nascida em Goiânia</span>
+        <p class="big" data-reveal data-delay="1" style="margin-top:24px">OCN Coffee nasceu com uma missão simples: provar que o <b>Brasil faz o melhor café do mundo</b>, e que ele pode chegar até você do jeito certo.</p>
+        <div class="values" data-reveal data-delay="2">
+          <span>Qualidade</span><span>Origem</span><span>Transparência</span>
+        </div>
+      </div>
+      <div class="manifesto__media framed" data-reveal data-delay="1">
+        <img src="Assets/making-coffee-ocn.jpg" alt="Detalhe da embalagem OCN — bastidores da torrefação" loading="lazy" />
+        <div class="cap">Torrefação artesanal · Pequenos lotes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · WHITE LABEL ===================== -->
+<section class="sec sec--sand" id="whitelabel">
+  <div class="container">
+    <div class="divider" data-reveal><span>Minha Marca</span>
+    </div>
+    <div class="wl-head" style="margin-top:32px">
+      <span class="eyebrow" data-reveal>Para empreendedores</span>
+      <h2 data-reveal data-delay="1">Quer ter sua própria<br>marca de café?</h2>
+      <p data-reveal data-delay="2" style="color:#6a6253">A OCN oferece parceria Private Label: você escolhe o grão, nós cuidamos de tudo. Seu nome, seu café, do grão à prateleira.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-reveal>
+        <span class="num">01</span>
+        <h3>Escolha o grão</h3>
+        <p>Selecione a origem e o perfil de torra que combinam com a sua marca.</p>
+        <span class="ghost-num">01</span>
+      </div>
+      <div class="step" data-reveal data-delay="1">
+        <span class="num">02</span>
+        <h3>Defina a embalagem</h3>
+        <p>Sua identidade visual, seu rótulo, seu peso. Cuidamos da produção.</p>
+        <span class="ghost-num">02</span>
+      </div>
+      <div class="step" data-reveal data-delay="2">
+        <span class="num">03</span>
+        <h3>Receba e venda</h3>
+        <p>Entregamos pronto para vender. Você foca no que importa: sua marca.</p>
+        <span class="ghost-num">03</span>
+      </div>
+    </div>
+
+    <div class="wl-cta" data-reveal>
+      <a href="https://wa.me/5562999271214?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20ter%20minha%20marca%20de%20caf%C3%A9."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn--primary"
+      >
+      Quero saber mais
+      <span class="arrow">→</span>
+      </a>
+      <span style="font-family:var(--font-mono);font-size:13px;color:var(--ocn-muted)">Resposta em até 24h · Goiânia, GO</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · DEPOIMENTOS ===================== -->
+<section class="sec sec--light" id="depoimentos">
+  <div class="container">
+    <div class="divider" data-reveal><span>Prova social</span>
+    </div>
+    <div class="sec-head" style="margin-top:32px">
+      <div class="lead">
+        <span class="eyebrow" data-reveal>Avaliações reais</span>
+        <h2 data-reveal data-delay="1" style="margin-top:18px">Quem provou,<br>voltou.</h2>
+      </div>
+    </div>
+
+    <div class="tgrid">
+      <article class="tcard" data-reveal>
+        <div class="stars">★★★★★</div>
+        <blockquote>"O Intenso virou meu ritual da manhã. Encorpado de verdade, sem amargor desagradável. Melhor café que já assinei."</blockquote>
+        <div class="who"><span class="avatar">RM</span><div><b>Rafael Mendes</b><span>São Paulo · SP</span></div></div>
+      </article>
+      <article class="tcard" data-reveal data-delay="1">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Lancei minha cafeteria com o white label da OCN. Qualidade impecável e o suporte deles é outro nível."</blockquote>
+        <div class="who"><span class="avatar">JC</span><div><b>Juliana Costa</b><span>Goiânia · GO</span></div></div>
+      </article>
+      <article class="tcard" data-reveal data-delay="2">
+        <div class="stars">★★★★★</div>
+        <blockquote>"O Gourmet é suave e doce na medida. Chega rápido e fresquinho. Café de origem com cara de premium."</blockquote>
+        <div class="who"><span class="avatar">AS</span><div><b>André Souza</b><span>Belo Horizonte · MG</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · FAQ ===================== -->
+<section class="sec" id="faq">
+  <div class="container">
+    <div class="divider" data-reveal><span>FAQ — Perguntas frequentes</span></div>
+    <h2 data-reveal data-delay="1" style="text-align:center;margin:36px auto 56px">Tudo que você precisa saber</h2>
+    <div class="faq" data-reveal>
+      <div class="faq__item">
+        <button class="faq__q"><span class="qn">01</span> Qual a diferença entre o Gourmet e o Intenso?<span class="ico"></span></button>
+        <div class="faq__a"><div class="faq__a-inner">Os dois são o mesmo grão, porém com processo de torra diferentes. O Gourmet tem torra mais suave, trazendo leveza ao sabor, com notas de caramelo e chocolate. Já o Intenso tem um processo de torra mais forte, trazendo um café mais encorpado, com notas de melaço e chocolate. </div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q"><span class="qn">02</span> Os grãos são certificados?<span class="ico"></span></button>
+        <div class="faq__a"><div class="faq__a-inner">Sim. Trabalhamos com cafés certificados e qualificados com pontuação alta no mercado. Cada safra passa por controle de qualidade desde o produtor até a torrefação em Goiânia.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q"><span class="qn">03</span> Como funciona o frete?<span class="ico"></span></button>
+        <div class="faq__a"><div class="faq__a-inner">Entregamos para todo o Brasil. O prazo e o valor são calculados no checkout conforme o seu CEP, e enviados juntamente com o valor total do pedido. Pedidos em Goiânia, GO podem contar com frete grátis. Consulte localizações. </div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q"><span class="qn">04</span> Posso comprar no atacado?<span class="ico"></span></button>
+        <div class="faq__a"><div class="faq__a-inner">Sim. Atendemos cafeterias, restaurantes e revendedores com condições especiais de atacado. Fale conosco pelo WhatsApp para receber mais informações.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q"><span class="qn">05</span> Como funciona o private label?<span class="ico"></span></button>
+        <div class="faq__a"><div class="faq__a-inner">Você escolhe o grão e o perfil de torra, define a embalagem com a sua identidade e nós produzimos tudo. Você recebe o produto pronto para vender com a sua marca. Sem investimento em maquinário ou estoque de matéria-prima.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q"><span class="qn">06</span> Qual a validade e como armazenar?<span class="ico"></span></button>
+        <div class="faq__a"><div class="faq__a-inner">Nossas embalagens têm válvula desgaseificadora e mantêm o frescor por até 12 meses. Recomendamos guardar em local seco, ao abrigo da luz, e consumir em até 30 dias após aberto para a melhor experiência.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 · CTA FINAL ===================== -->
+<section class="sec final" id="final">
+  <div class="hatch-over"></div>
+  <div class="container">
+    <span class="eyebrow" data-reveal style="color:var(--ocn-black);justify-content:center;display:flex">Pronto para começar</span>
+    <h2 data-reveal data-delay="1" style="margin-top:20px">Pronto pra tomar o melhor café do Brasil?</h2>
+    <p data-reveal data-delay="2">Entrega para todo o país.<br> Qualidade que você sente já na primeira xícara.</p>
+    <div class="final__cta" data-reveal data-delay="2">
+      <a href="https://wa.me/5562999271214?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20comprar%20o%20OCN%20Gourmet."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--dark"
+            >
+            Comprar OCN Gourmet
+            </a>
+      <a href="https://wa.me/5562999271214?text=Olá%21%20Vim%20pelo%20site%20e%20quero%20comprar%20o%20OCN%20Intenso."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline-dark"
+            >
+            Comprar OCN Intenso
+            </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 · FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="logo" src="Assets/Logo OCN White.svg" alt="OCN Coffee Co." />
+        <p>Café, como deve ser.<br> 
+        Torrado em pequenos lotes em<br> Goiânia, GO.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#origem">Origem</a></li>
+          <li><a href="#whitelabel">Minha Marca</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+      <h4>Contato</h4>
+
+      <ul>
+      <li>
+      <a
+        href="https://instagram.com/ocn.coffee"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="https://wa.me/5562999271214"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp
+      </a>
+    </li>
+
+    <li>
+      <a href="mailto:contato@ocncoffee.com.br">
+        contato@ocncoffee.com.br
+      </a>
+    </li>
+  </ul>
+    </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 OCN Coffee · Goiânia, GO</span>
+      <span>Empresa do grupo Ocean Brazil Coffee Co.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Preloader: contagem 0 → 100 ---------- */
+(function(){
+  const preloader = document.getElementById('preloader');
+  const numEl = document.getElementById('loaderNum');
+  const cupFill = document.getElementById('cupFill');
+  let n = 0;
+  document.body.style.overflow = 'hidden';
+  const tick = setInterval(() => {
+    n = Math.min(100, n + Math.floor(Math.random() * 4) + 2);
+    numEl.textContent = n;
+    cupFill.style.height = n + '%';
+    if (n >= 100){
+      clearInterval(tick);
+      setTimeout(() => {
+        preloader.classList.add('done');
+        document.body.style.overflow = '';
+      }, 350);
+    }
+  }, 28);
+})();
+
+/* ---------- Navbar: darken on scroll ---------- */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
+onScroll();
+window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  nav.classList.toggle('menu-open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  nav.classList.remove('menu-open');
+  document.body.style.overflow = '';
+}));
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq__item').forEach(item => {
+  const q = item.querySelector('.faq__q');
+  const a = item.querySelector('.faq__a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq__item.open').forEach(o => {
+      o.classList.remove('open');
+      o.querySelector('.faq__a').style.maxHeight = null;
+    });
+    if (!isOpen){
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+/* ---------- Scroll reveal animations ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+/* ---------- Subtle hero parallax ---------- */
+const heroVideo = document.querySelector('.hero__video');
+const heroContent = document.querySelector('.hero__content');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y < window.innerHeight){
+    heroVideo.style.transform = `scale(1.05) translateY(${y * 0.15}px)`;
+    heroContent.style.transform = `translateY(${y * 0.25}px)`;
+    heroContent.style.opacity = String(1 - y / (window.innerHeight * 0.8));
+  }
+}, {passive:true});
+</script>
+</body>
+</html>
